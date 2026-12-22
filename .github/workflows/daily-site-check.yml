@@ -1,0 +1,50 @@
+name: Daily site check
+
+on:
+  schedule:
+    # GitHub uses UTC. One of these is 8:00 AM in New York, depending on
+    # daylight saving; the "clock" job lets only the right one through.
+    - cron: '0 12 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch: # adds the "Run workflow" button
+
+permissions:
+  contents: read
+
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$(TZ=America/New_York date +%z)" in
+            -0400) want='0 12 * * *' ;;
+            *)     want='0 13 * * *' ;;
+          esac
+          if [ -z "$CRON" ] || [ "$CRON" = "$want" ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: clock
+    if: needs.clock.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-check-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
