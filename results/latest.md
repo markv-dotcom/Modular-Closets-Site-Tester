@@ -1,10 +1,10 @@
-Run finished: 2026-12-24 09:02 AM EST
+Run finished: 2026-12-25 08:55 AM EST
 
 ## Modular Closets site check
 
 | Result | Device | Check | Notes |
 |---|---|---|---|
-| ✅ Pass | desktop | Homepage loads  | 2 JavaScript error(s), first: Invalid left-hand side in assignment |
+| ✅ Pass | desktop | Homepage loads  | 3 JavaScript error(s), first: Invalid left-hand side in assignment |
 | ✅ Pass | desktop | Page loads: Vista Closets  |  |
 | ✅ Pass | desktop | Page loads: Alto Closets  |  |
 | ✅ Pass | desktop | Page loads: Closet Kits  |  |
