@@ -1,10 +1,10 @@
-Run finished: 2026-12-27 08:48 AM EST
+Run finished: 2026-12-28 09:05 AM EST
 
 ## Modular Closets site check
 
 | Result | Device | Check | Notes |
 |---|---|---|---|
-| ✅ Pass | desktop | Homepage loads  | 3 JavaScript error(s), first: Invalid left-hand side in assignment |
+| ✅ Pass | desktop | Homepage loads  | 2 JavaScript error(s), first: Invalid left-hand side in assignment |
 | ✅ Pass | desktop | Page loads: Vista Closets  |  |
 | ✅ Pass | desktop | Page loads: Alto Closets  |  |
 | ✅ Pass | desktop | Page loads: Closet Kits  |  |
@@ -24,7 +24,7 @@ Run finished: 2026-12-27 08:48 AM EST
 | ❌ Fail | desktop | Product can be added to the cart | TimeoutError: locator.click: Timeout 15000ms exceeded. Call log: - waiting for getByRole('button', { name: /add to (cart\|bag)/i }).filter({ visible: true }).first() ; Product: https://www.modularclosets.com/products/retail-sample-kit |
 | ✅ Pass | desktop | 3D Design Tool opens |  |
 | ⏭️ Skipped | desktop | Sale countdown shows real numbers | No sale countdown on the homepage |
-| ✅ Pass | mobile | Homepage loads  | 3 JavaScript error(s), first: Invalid left-hand side in assignment |
+| ✅ Pass | mobile | Homepage loads  | 2 JavaScript error(s), first: Invalid left-hand side in assignment |
 | ✅ Pass | mobile | Page loads: Vista Closets  |  |
 | ✅ Pass | mobile | Page loads: Alto Closets  |  |
 | ✅ Pass | mobile | Page loads: Closet Kits  |  |
